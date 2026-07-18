@@ -1,0 +1,29 @@
+pipeline {
+    agent { label 'linux' }
+
+    stages {
+        stage('System Information') {
+            steps {
+                sh 'hostname'
+                sh 'whoami'
+                sh 'pwd'
+                sh 'java -version'
+                sh 'git --version'
+                sh 'docker --version || true'
+                sh 'uptime'
+            }
+        }
+
+        stage('Workspace') {
+            steps {
+                sh 'ls -la'
+            }
+        }
+
+        stage('Success') {
+            steps {
+                echo 'Remote Build Successful'
+            }
+        }
+    }
+}
